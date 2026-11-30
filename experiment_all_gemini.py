@@ -1,3 +1,5 @@
+# 歷史實驗腳本，供查閱原始研究流程。新版實驗入口為 python -m simulation.runner。
+
 import google.generativeai as genai
 import time
 import json
@@ -23,9 +25,7 @@ INTERACTIVE_OBJECTS = {
 # 照護員的模組是同一的，主要讓阿嬤扮演的背景有區別
 # 然後做3*3*2種實驗
 
-# 👉請填入你的 API 金鑰 (Gemini API Key)
-# Make sure to replace "YOUR_GEMINI_API_KEY" with your actual Gemini API key.
-# You can get one from Google AI Studio: https://aistudio.google.com/
+# 執行前請在終端機設定 GEMINI_API_KEY 環境變數。
 genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 
 # Initialize Gemini models

@@ -1,3 +1,5 @@
+# 歷史實驗腳本，供查閱原始研究流程。新版實驗入口為 python -m simulation.runner。
+
 import openai
 import time
 import json
@@ -22,7 +24,7 @@ INTERACTIVE_OBJECTS = {
 # 照護員的模組是同一的，主要讓阿嬤扮演的背景有區別
 # 然後做3*3*2種實驗
 
-# 👉請填入你的 API 金鑰
+# 執行前請在終端機設定 OPENAI_API_KEY 環境變數。
 client = openai.OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
 EMOTIONS = ["Forgetful", "Confused", "Angry", "Disengaged", "Calm"]

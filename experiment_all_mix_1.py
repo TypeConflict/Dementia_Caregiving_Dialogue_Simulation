@@ -1,3 +1,5 @@
+# 歷史實驗腳本，供查閱原始研究流程。新版實驗入口為 python -m simulation.runner。
+
 import openai
 import time
 import json
@@ -26,13 +28,10 @@ INTERACTIVE_OBJECTS = {
 # 照護員的模組是同一的，主要讓阿嬤扮演的背景有區別
 # 然後做3*3*2種實驗
 
-# 👉請填入你的 API 金鑰
-# OpenAI API 金鑰 (用於 GPT 模型)
+# 執行前請在終端機設定 OPENAI_API_KEY 和 GEMINI_API_KEY 環境變數。
 openai_client = openai.OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
-# Google Gemini API 金鑰 (用於 Gemini 模型)
-# 請務必替換為您自己的 Gemini API 金鑰
-genai.configure(api_key=os.environ["GEMINI_API_KEY"]) # <<< 在這裡填入您的 Gemini API 金鑰
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 
 EMOTIONS = ["Forgetful", "Confused", "Angry", "Disengaged", "Calm"]
 EMOTION_LABELS_ZH = {
