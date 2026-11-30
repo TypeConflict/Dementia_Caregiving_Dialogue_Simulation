@@ -77,13 +77,10 @@ class TrialRegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([e["weights"]["Calm"] for e in result.events
                           if e["type"] == "emotion_weights"], [0, 0])
 
-    async def test_vis_failure_does_not_change_outcome(self):
-        class BrokenBridge:
-            def publish(self, event):
-                raise OSError("UDP unavailable")
-
+    async def test_trial_records_dialogue_and_emotion_events(self):
         scenario = Scenario("1", "background", "goal", "role", "hello")
-        result = await run_trial(CONFIGS["gpt4"], scenario, FakeLLM(True), 42, BrokenBridge())
-        self.assertEqual(result.status, "completed")
-        self.assertTrue(any(e["type"] == "bridge_error" for e in result.events))
-        self.assertTrue(any(e["type"] == "action_error" for e in result.events))
+        result = await run_trial(CONFIGS["gpt4"], scenario, FakeLLM(True), 42)
+        self.assertEqual([event["type"] for event in result.events], [
+            "speech", "speech", "speech", "emotion_weights"
+        ])
+        self.assertEqual([event["turn"] for event in result.events], [0, 1, 1, 1])

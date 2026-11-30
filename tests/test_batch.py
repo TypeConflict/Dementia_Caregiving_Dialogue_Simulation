@@ -34,14 +34,13 @@ class BatchTests(unittest.IsolatedAsyncioTestCase):
                 (scenarios / f"scenario_{number}.json").write_text(json.dumps(scenario))
             output = root / "output"
             args = Namespace(group="gpt4", scenarios=scenarios, repetitions=1,
-                             seed=42, godot=False, output=output, detector_model="gpt-4o")
+                             seed=42, output=output)
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(await main(args, FakeLLM()), 1)
                 self.assertEqual(await main(args, FakeLLM()), 1)
             self.assertEqual(len(list(output.iterdir())), 4)
             for path in output.iterdir():
                 config = json.loads(path.read_text(encoding="utf-8"))["config"]
-                self.assertEqual(config["detector"], "gpt-4o")
                 self.assertEqual(config["caregiver"], "gpt-4")
             revised = list(read_trials(output))
             summary = list(summarize(revised))

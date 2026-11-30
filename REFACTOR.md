@@ -1,6 +1,6 @@
-# Plan A | Revised experiment core
+# Experiment protocol
 
-This project preserves the historical experiment and analysis logic, the six scenarios, the 72 trial JSON files and the original figures. The historical experiment entry points read credentials from environment variables. Use `simulation` for revised trials.
+This project preserves the historical experiment and analysis logic, the six scenarios, the 72 trial JSON files and the original figures. The historical scripts retain the original dialogue and assessment flow and read credentials from environment variables. Use `simulation` for revised trials.
 
 ## Run and analyze
 
@@ -19,22 +19,16 @@ The analysis command reads historical JSON files (including nested Mix1 files), 
 
 ## Protocol audit
 
-| Group | Historical source on main | Historical elder context | Revised model IDs (caregiver / elder / judge / evaluator / visual detector) |
+| Group | Historical source | Historical elder context | Revised model IDs (caregiver / elder / judge / evaluator) |
 | --- | --- | --- | --- |
-| gpt4 | experiment_all_gpt.py | Up to six prior dialogue messages plus the current caregiver reply, in a text prompt | gpt-4 / gpt-4 / gpt-4 / gpt-4 / gpt-3.5-turbo |
-| gpt4o | GPT-4o result cohort, with no dedicated all-GPT-4o script on main | Exact generation settings unverified | gpt-4o / gpt-4o / gpt-4o / gpt-4o / gpt-3.5-turbo |
-| gemini | experiment_all_gemini.py | Up to four dialogue messages including the current caregiver reply, wrapped in a role-play prompt | gemini-2.5-pro / gemini-2.5-pro / gemini-2.5-pro / gemini-2.5-pro / gemini-1.5-pro |
-| mix1 | experiment_all_mix_1.py | Full preceding dialogue passed to Gemini chat plus the current caregiver reply in the prompt. Historical elder temperature was implicit. | gpt-4o / gemini-2.5-pro / gpt-4o / gpt-4o / gpt-3.5-turbo |
+| gpt4 | experiment_all_gpt.py | Up to six prior dialogue messages plus the current caregiver reply, in a text prompt | gpt-4 / gpt-4 / gpt-4 / gpt-4 |
+| gpt4o | GPT-4o result cohort, with no dedicated all-GPT-4o script | Exact generation settings unverified | gpt-4o / gpt-4o / gpt-4o / gpt-4o |
+| gemini | experiment_all_gemini.py | Up to four dialogue messages including the current caregiver reply, wrapped in a role-play prompt | gemini-2.5-pro / gemini-2.5-pro / gemini-2.5-pro / gemini-2.5-pro |
+| mix1 | experiment_all_mix_1.py | Full preceding dialogue passed to Gemini chat plus the current caregiver reply in the prompt. Historical elder temperature was implicit. | gpt-4o / gemini-2.5-pro / gpt-4o / gpt-4o |
 | gpt4-no-calm | experiment_without_calm.py | Same window as experiment_all_gpt.py | Same IDs as gpt4. This is a revised control with fixed weights. The historical script named without_calm still invokes the Calm adjustment. |
 
-The revised caregiver uses the full dialogue and receives the previous Task Judge result in its system prompt. Historically the GPT and Mix scripts updated the system prompt with the judge's prose, while Gemini appended a user instruction. Revised elder prompts use at most six messages including the current caregiver reply. Gemini elder receives a single transcript with explicit speaker labels in revised-v2. Revised temperatures are 0.7 for caregiver, 0.8 for elder, 0.3 for both assessments and 0.1 for visual action detection.
+The revised caregiver uses the full dialogue and receives the previous Task Judge result in its system prompt. Historically the GPT and Mix scripts updated the system prompt with the judge's prose, while Gemini appended a user instruction. Revised elder prompts use at most six messages including the current caregiver reply. Gemini elder receives a single transcript with explicit speaker labels in revised-v2. Revised temperatures are 0.7 for caregiver, 0.8 for elder, and 0.3 for both assessments.
 
 The historical judge used prose fields and classified completion by string match at the start of the next turn. It could miss the final exchange and generate an extra unsaved caregiver reply. GPT and Mix judge formatting could also shift speaker labels. Revised scoring uses the full labeled transcript including the fixed opening, checks each complete exchange through the limit, and accepts JSON with a boolean decision (including a Markdown fence). Effectiveness is a separate call over the last six dialogue messages and the current controlled emotion. Historical GPT fed earlier context plus the two replies explicitly, while Gemini and Mix used different window formats.
 
 Historical emotional weights used a fixed deduction from each non-Calm emotion and could become negative. The revised engine keeps independent per-trial weights and a seeded RNG, transfers up to 0.1 probability mass toward Calm on a positive assessment, and saturates at 1. The fixed opening text is independent of this sampling. The revised engine draws at the elder generation stage and omits the unused terminal draw. These changes can affect success rates and emotion trajectories.
-
-## Appendix prototype
-
-The Godot room, assets, and scene test belong to the appendix prototype.
-Plan A runs with Python. The optional UDP sender remains available for
-compatibility with the appendix prototype. Further Godot work belongs to Plan B.
