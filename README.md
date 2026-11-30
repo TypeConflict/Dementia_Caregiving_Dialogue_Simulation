@@ -58,7 +58,7 @@ python -m unittest discover -s tests -v
 安裝依賴、在目前的終端機設定 `OPENAI_API_KEY`，再執行一次洗衣機情境。實際模型呼叫可能產生費用。
 
 ```powershell
-python -m pip install -r requirements-revised.txt
+python -m pip install -r requirements.txt
 $smoke = Join-Path $env:TEMP ("caregiving-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $smoke | Out-Null
 Copy-Item scenarios/scenario_2.json $smoke
@@ -72,12 +72,14 @@ python -m simulation.runner --group gpt4o --seed 42
 python -m simulation.analysis results runs/revised
 ```
 
-可用組別為 `gpt4`、`gpt4o`、`gemini`、`mix1` 與 `gpt4-no-calm`。Gemini 組使用 `GEMINI_API_KEY`，混合組需要兩家服務的金鑰。各組的角色模型與參數見 [實驗協定核對](REFACTOR.md#protocol-audit)。
+可用組別為 `gpt4`、`gpt4o`、`gemini`、`mix1` 與 `gpt4-no-calm`。Gemini 組使用 `GEMINI_API_KEY`，混合組需要兩家服務的金鑰。各組的角色模型與參數見 [實驗協定](PROTOCOL.md#protocol-audit)。
 
 ## 資料與結果的解讀
 
 - [`scenarios/`](scenarios) 收錄六個情境的開場、角色背景與照護任務。
 - [`results/`](results) 收錄碩論的 72 份歷史紀錄與原始圖表。
 - [`simulation/`](simulation) 包含試次執行與分析程式。新版試次預設寫入 `runs/revised/`。
+
+若只想查看碩論試次的統計，可在專案根目錄直接執行 `python -m simulation.analysis results`。
 
 分析結果會依協定、模型組別及情境分組。成功率以正常結束的試次為分母，執行錯誤另計。歷史協定與新版的提示詞、上下文視窗、裁判時點、輪次計數與情緒權重不同，解讀結果時應保留協定標籤。隨機種子控制本地情緒抽樣，模型回覆仍可能隨呼叫而變化。

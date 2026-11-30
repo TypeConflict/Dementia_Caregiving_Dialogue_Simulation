@@ -14,7 +14,7 @@ def single_model(model, *, calm_feedback=True):
     return ExperimentConfig(model, model, model, model, calm_feedback=calm_feedback)
 
 
-# Presets for new trials. Historical model assignments are documented in REFACTOR.md.
+# Presets for new trials. Historical model assignments are documented in PROTOCOL.md.
 CONFIGS = {
     "gpt4": single_model("gpt-4"),
     "gpt4o": single_model("gpt-4o"),

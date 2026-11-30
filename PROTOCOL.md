@@ -1,17 +1,10 @@
 # Experiment protocol
 
-This project preserves the historical experiment and analysis logic, the six scenarios, the 72 trial JSON files and the original figures. The historical scripts retain the original dialogue and assessment flow and read credentials from environment variables. Use `simulation` for revised trials.
+This document records how the historical trials in `results/` were generated and how their protocol differs from the current `simulation` workflow.
 
-## Run and analyze
+## Trial execution and analysis
 
-```sh
-python -m pip install -r requirements-revised.txt
-python -m unittest discover -s tests -v
-python -m simulation.runner --group mix1 --seed 42
-python -m simulation.analysis results runs/revised
-```
-
-Set `OPENAI_API_KEY` or `GEMINI_API_KEY` for the selected models. The presets retain the audited model IDs where source code is available. Provider access and availability still need live verification. The offline tests use substitutes for model responses.
+See [the README](README.md#快速開始) for setup and execution commands.
 
 The default batch runs each scenario three times with up to 20 exchanges per trial. Each exchange contains one caregiver reply and one elder reply. The fixed scenario opener is outside this count. The runner saves every returned trial, including partial dialogue and the stage of a model or parsing failure, to a uniquely named UTF-8 file under `runs/revised`. It publishes each file after writing the complete JSON and exits with status 1 if any trial errored. `turn` is the last attempted turn, `total_turns` counts complete exchanges, and an emotion in a failed elder turn records the input presented to that model.
 
@@ -19,7 +12,7 @@ The analysis command reads historical JSON files (including nested Mix1 files), 
 
 ## Protocol audit
 
-| Group | Historical source | Historical elder context | Revised model IDs (caregiver / elder / judge / evaluator) |
+| Group | Historical source (archived) | Historical elder context | Revised model IDs (caregiver / elder / judge / evaluator) |
 | --- | --- | --- | --- |
 | gpt4 | experiment_all_gpt.py | Up to six prior dialogue messages plus the current caregiver reply, in a text prompt | gpt-4 / gpt-4 / gpt-4 / gpt-4 |
 | gpt4o | GPT-4o result cohort, with no dedicated all-GPT-4o script | Exact generation settings unverified | gpt-4o / gpt-4o / gpt-4o / gpt-4o |
