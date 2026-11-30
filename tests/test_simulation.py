@@ -3,7 +3,7 @@ from dataclasses import replace
 from simulation.config import CONFIGS
 from simulation.state import Scenario, Message
 from simulation.emotion import EmotionModel
-from simulation.agents import perspective
+from simulation.agents.dialogue import perspective
 from simulation.engine import run_trial
 
 class FakeLLM:

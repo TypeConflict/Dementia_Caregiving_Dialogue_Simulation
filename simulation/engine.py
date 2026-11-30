@@ -1,8 +1,10 @@
 from uuid import uuid4
 from .state import TrialState, Message
 from .emotion import EmotionModel
-from .agents import caregiver_reply, elder_reply
-from .evaluation import judge, effectiveness
+from .agents.caregiver import caregiver_reply
+from .agents.effectiveness_evaluator import effectiveness
+from .agents.elder import elder_reply
+from .agents.task_judge import judge
 
 async def run_trial(config, scenario, llm, seed=None):
     if config.max_turns < 1 or config.elder_context < 1:

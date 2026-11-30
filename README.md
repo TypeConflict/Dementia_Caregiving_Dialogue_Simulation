@@ -40,6 +40,13 @@ flowchart TD
 
 照護者收到完整對話及上一輪裁判結果，長者則根據近期對話、情境背景與抽樣情緒回覆。Task Judge 使用完整對話與情境目標。Effectiveness Evaluator 使用近期對話與當輪情緒，在啟用 Calm 回饋的組別中，正向評估會提高後續抽到 Calm 的機率。
 
+| 程式位置 | 職責 |
+| --- | --- |
+| [照護者](simulation/agents/caregiver.py)、[長者](simulation/agents/elder.py) | 各自組裝角色提示詞並生成回覆。 |
+| [Task Judge](simulation/agents/task_judge.py)、[Effectiveness Evaluator](simulation/agents/effectiveness_evaluator.py) | 各自組裝評估內容並解析模型判斷。 |
+| [模型組別](simulation/config.py)、[模型介接](simulation/llm.py) | `--group` 選擇四個角色的模型組合，模型介接負責呼叫相應服務。 |
+| [輪次控制](simulation/engine.py)、[批次執行](simulation/runner.py) | 安排角色呼叫、更新情緒及判斷停止條件，再保存試次。 |
+
 ## 快速開始
 
 從專案根目錄使用 Python 3.10 或更新版本。單元測試使用固定模型回應，可以離線執行。
