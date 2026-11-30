@@ -4,7 +4,7 @@ This document records how the historical trials in `results/` were generated and
 
 ## Trial execution and analysis
 
-See [the README](README.md#快速開始) for setup and execution commands.
+See [the README](README.md#quick-start) for setup and execution commands.
 
 The default batch runs each scenario three times with up to 20 exchanges per trial. Each exchange contains one caregiver reply and one elder reply. The fixed scenario opener is outside this count. The runner saves every returned trial, including partial dialogue and the stage of a model or parsing failure, to a uniquely named UTF-8 file under `runs/revised`. It publishes each file after writing the complete JSON and exits with status 1 if any trial errored. `turn` is the last attempted turn, `total_turns` counts complete exchanges, and an emotion in a failed elder turn records the input presented to that model.
 
