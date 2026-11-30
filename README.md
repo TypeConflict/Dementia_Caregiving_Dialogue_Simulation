@@ -83,3 +83,5 @@ Available groups are `gpt4`, `gpt4o`, `gemini`, `mix1`, and `gpt4-no-calm`. The 
 To summarize the historical thesis trials on their own, run `python -m simulation.analysis results` from the repository root.
 
 The analysis groups results by protocol, model group, and scenario. The success rate uses trials that ended without an execution error as its denominator. Execution errors are counted separately. Keep the protocol labels when interpreting results because the historical and revised protocols use different prompts, context windows, judgment timing, exchange counts, and emotion weights. The random seed controls local emotion sampling. Model replies may vary across calls.
+
+For more details, you can see my thesis: http://tdr.lib.ntu.edu.tw/jspui/handle/123456789/104116
